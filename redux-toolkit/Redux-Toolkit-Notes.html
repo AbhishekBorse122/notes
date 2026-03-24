@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redux Toolkit Notes - Beginner to Intermediate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .concept-explanation {
+            background-color: #fffbf0;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .concept-explanation strong {
+            color: #ff9800;
+        }
+
+        .code-label {
+            background-color: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 20px 0 0 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #444;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .key-point {
+            background-color: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            overflow-x: auto;
+            margin: 0 0 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .code-block code {
+            font-family: 'Courier New', Courier, monospace;
+            display: block;
+            white-space: pre;
+            word-break: break-all;
+        }
+
+        /* Syntax highlighting for code */
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function-name {
+            color: #dcdcaa;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .object-key {
+            color: #9cdcfe;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .operator {
+            color: #d4d4d4;
+        }
+
+        .file-path {
+            background-color: #e8e8e8;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d9534f;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .folder-structure {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .folder {
+        color: #4fc3f7;
+        }
+
+        .file {
+        color: #c3e88d;
+        }
+
+        .indent {
+        margin-left: 20px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f0f4ff;
+        }
+
+        .tip {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip::before {
+            content: "💡 TIP: ";
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning::before {
+            content: "⚠️ WARNING: ";
+            font-weight: bold;
+            color: #721c24;
+        }
+
+        .example-title {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px 15px;
+            margin: 15px 0 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #155724;
+        }
+
+        .inline-code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d9534f;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .toc {
+            background-color: #f8f9fa;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+            color: #764ba2;
+        }
+
+        .step {
+            background-color: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: #17a2b8;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1px;
+            border-radius: 3px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Redux Toolkit Complete Guide</h1>
+            <p class="subtitle">Comprehensive Notes for Beginners to Intermediate Developers</p>
+        </header>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#intro-redux">1. Introduction to Redux</a></li>
+                <li><a href="#problems-redux">2. Problems with Traditional Redux</a></li>
+                <li><a href="#intro-toolkit">3. Introduction to Redux Toolkit</a></li>
+                <li><a href="#core-concepts">4. Core Concepts of Redux Toolkit</a></li>
+                <li><a href="#step-by-step">5. Step-by-Step Example</a></li>
+                <li><a href="#async-example">6. Async Example</a></li>
+                <li><a href="#best-practices">7. Best Practices</a></li>
+                <li><a href="#tips-mistakes">8. Tips and Common Mistakes</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction to Redux -->
+        <div class="content-section" id="intro-redux">
+            <h2>1. Introduction to Redux</h2>
+
+            <h3>What is Redux?</h3>
+            <p>Redux is a <span class="highlight">state management library</span> for JavaScript applications. It provides a way to manage application state in a centralized location, making it easier to understand, debug, and test your app.</p>
+
+            <div class="concept-explanation">
+                <strong>Simple Analogy:</strong> Think of Redux as a bank for your application data. Instead of passing money between friends directly (prop drilling), everyone goes to the bank to deposit or withdraw money. The bank keeps track of all transactions and ensures everything is accurate and traceable.
+            </div>
+
+            <p><strong>Key Idea:</strong> Instead of having state scattered across multiple components, Redux creates a single, centralized store that holds all application state. This makes it easier to:</p>
+            <ul>
+                <li>Track what data changed and why</li>
+                <li>Debug application issues by reviewing the history of state changes</li>
+                <li>Share data between distant components without prop drilling</li>
+                <li>Test your application logic independently</li>
+            </ul>
+
+            <h3>Why use Redux?</h3>
+            <ul>
+                <li><strong>Predictable State Management:</strong> State changes follow a single, consistent pattern</li>
+                <li><strong>Easier Debugging:</strong> Every action is logged and can be time-traveled</li>
+                <li><strong>Eliminates Prop Drilling:</strong> No need to pass data through many intermediate components</li>
+                <li><strong>Easy Testing:</strong> Pure functions are simple to test in isolation</li>
+                <li><strong>Browser DevTools:</strong> Redux DevTools integration for advanced debugging</li>
+                <li><strong>Scalability:</strong> Manages complex state in large applications efficiently</li>
+            </ul>
+
+            <h3>Core Principles of Redux</h3>
+            <p>Redux is built on three fundamental principles:</p>
+
+            <div class="key-point">
+                <h4>1️⃣ Single Source of Truth</h4>
+                <p><strong>The Principle:</strong> The entire application state is stored in a single JavaScript object called the <span class="inline-code">store</span>.</p>
+                <p><strong>Why it matters:</strong> When you need to check any piece of data, you know exactly where to look—the store. This eliminates confusion about where state lives.</p>
+                <div class="code-label">Example Store</div>
+                <div class="code-block"><code>{
+  user: {
+    name: 'John',
+    email: 'john@example.com',
+    loggedIn: true
+  },
+  todos: [
+    { id: 1, title: 'Learn Redux', completed: true }
+  ],
+  ui: {
+    theme: 'dark',
+    sidebarOpen: true
+  }
+}</code></div>
+            </div>
+
+            <div class="key-point">
+                <h4>2️⃣ State is Read-Only</h4>
+                <p><strong>The Principle:</strong> You cannot modify state directly. The only way to change state is by dispatching an <span class="inline-code">action</span>.</p>
+                <p><strong>Why it matters:</strong> This prevents accidental mutations and makes it easy to track how state changed. Every change has a clear trigger.</p>
+                <div class="code-label">❌ Wrong Way (Direct mutation)</div>
+                <div class="code-block"><code><span class="comment">// This is NOT allowed in Redux</span>
+store.state.user.name = 'Jane'; <span class="comment">// DON'T DO THIS!</span></code></div>
+                <div class="code-label">✅ Correct Way (Dispatch action)</div>
+                <div class="code-block"><code><span class="comment">// This is the Redux way</span>
+store.dispatch({
+  type: 'UPDATE_USER_NAME',
+  payload: 'Jane'
+});</code></div>
+            </div>
+
+            <div class="key-point">
+                <h4>3️⃣ Changes are Made by Pure Functions (Reducers)</h4>
+                <p><strong>The Principle:</strong> Reducers are pure functions that take the previous state and an action, and return a new state.</p>
+                <p><strong>Pure Function:</strong> A function that always returns the same output for the same input and doesn't have side effects.</p>
+                <div class="code-label">Example: Pure Reducer Function</div>
+                <div class="code-block"><code><span class="comment">// Pure function - same input always gives same output</span>
+<span class="keyword">const</span> counterReducer = (state = <span class="number">0</span>, action) => {
+  <span class="keyword">if</span> (action.type === <span class="string">'INCREMENT'</span>) {
+    <span class="keyword">return</span> state + <span class="number">1</span>; <span class="comment">// Return NEW state</span>
+  }
+  <span class="keyword">return</span> state;
+};</code></div>
+            </div>
+
+            <p style="margin-top: 30px;"><strong>The Redux Flow (Visual):</strong></p>
+            <div class="code-block"><code>┌───────────────┐
+│   Component   │  User clicks button
+└────────┬──────┘
+         │
+         ▼
+    dispatch(action)  ← "INCREMENT" action created
+         │
+         ▼
+  ┌──────────────┐
+  │   Reducer    │  Takes old state + action
+  │   Function   │  Returns new state
+  └────────┬─────┘
+           │
+           ▼
+      Store Updated   ← New state saved
+           │
+           ▼
+   ┌──────────────────┐
+   │   Component      │  Reads updated state
+   │   Re-renders     │
+   └──────────────────┘</code></div>
+        </div>
+
+        <!-- Section 2: Problems with Traditional Redux -->
+        <div class="content-section" id="problems-redux">
+            <h2>2. Problems with Traditional Redux</h2>
+
+            <h3>Boilerplate Issues</h3>
+            <p>Traditional Redux requires writing a lot of repetitive code for even simple features:</p>
+
+            <div class="code-block"><code>// You need to create:
+// 1. Action types (constants)
+// 2. Action creators
+// 3. Reducers
+// 4. Configure store
+
+// This is A LOT of code for just changing a counter!</code></div>
+
+            <h3>Complexity</h3>
+            <ul>
+                <li>Complex setup and configuration required</li>
+                <li>Difficult for beginners to understand the flow</li>
+                <li>Requires middleware for async operations (Thunk, Saga)</li>
+                <li>Immutability patterns are hard to manage</li>
+                <li>State mutations can cause bugs if not careful</li>
+            </ul>
+
+            <p><strong>Example of Traditional Redux Complexity:</strong></p>
+            <div class="code-block"><code>// Action Types
+const INCREMENT = 'INCREMENT';
+const DECREMENT = 'DECREMENT';
+
+// Action Creators
+const increment = () => ({ type: INCREMENT });
+const decrement = () => ({ type: DECREMENT });
+
+// Reducer
+const counterReducer = (state = 0, action) => {
+  switch(action.type) {
+    case INCREMENT:
+      return state + 1;
+    case DECREMENT:
+      return state - 1;
+    default:
+      return state;
+  }
+};
+
+// Configuration and setup needed...</code></div>
+        </div>
+
+        <!-- Section 3: Introduction to Redux Toolkit -->
+        <div class="content-section" id="intro-toolkit">
+            <h2>3. Introduction to Redux Toolkit</h2>
+
+            <h3>What is Redux Toolkit?</h3>
+            <p><strong>Redux Toolkit</strong> is the official, recommended way to write Redux logic. It provides a set of tools that make Redux development <span class="highlight">simpler, faster, and more enjoyable</span>.</p>
+
+            <div class="key-point">
+                <p>Redux Toolkit is like Redux with all the best practices and tools pre-packaged. It handles the boilerplate for you!</p>
+            </div>
+
+            <h3>Why it is Recommended</h3>
+            <ul>
+                <li><strong>Less Boilerplate:</strong> Write 70% less code compared to traditional Redux</li>
+                <li><strong>Immer Integration:</strong> Write "mutating" code without actually mutating state</li>
+                <li><strong>Built-in DevTools:</strong> Redux DevTools automatically configured</li>
+                <li><strong>Async Thunk:</strong> Simplified async operations with <span class="inline-code">createAsyncThunk</span></li>
+                <li><strong>Best Practices Enforced:</strong> Following Redux best practices by default</li>
+                <li><strong>Official Support:</strong> Maintained by the Redux team</li>
+            </ul>
+
+            <p><strong>The Same Counter Example with Redux Toolkit:</strong></p>
+            <div class="code-block"><code>import { createSlice } from '@reduxjs/toolkit';
+
+const counterSlice = createSlice({
+  name: 'counter',
+  initialState: 0,
+  reducers: {
+    increment: (state) => state + 1,
+    decrement: (state) => state - 1,
+  },
+});
+
+export const { increment, decrement } = counterSlice.actions;
+export default counterSlice.reducer;</code></div>
+
+            <p><strong>Notice how much simpler this is!</strong> One slice file replaces multiple files in traditional Redux.</p>
+        </div>
+
+        <!-- Section 4: Core Concepts -->
+        <div class="content-section" id="core-concepts">
+            <h2>4. Core Concepts of Redux Toolkit</h2>
+
+            <h3>🔧 configureStore</h3>
+            <p><span class="inline-code">configureStore</span> is used to set up the Redux store with sensible defaults. It's a convenience wrapper around Redux's <span class="inline-code">createStore</span> that includes best practices.</p>
+
+            <div class="concept-explanation">
+                <strong>What is a Store?</strong> The store is the central hub that holds your entire application state. It's an object created by Redux that has methods to dispatch actions, subscribe to changes, and get the current state.
+            </div>
+
+            <div class="code-label">Setting Up the Store</div>
+            <div class="code-block"><code><span class="keyword">import</span> { configureStore } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+<span class="keyword">import</span> counterReducer <span class="keyword">from</span> <span class="string">'./slices/counterSlice'</span>;
+<span class="keyword">import</span> userReducer <span class="keyword">from</span> <span class="string">'./slices/userSlice'</span>;
+
+<span class="comment">// Configure and create the Redux store</span>
+<span class="keyword">const</span> store = <span class="function-name">configureStore</span>({
+  <span class="object-key">reducer</span>: {
+    <span class="object-key">counter</span>: counterReducer,  <span class="comment">// Handle counter state</span>
+    <span class="object-key">user</span>: userReducer,        <span class="comment">// Handle user state</span>
+    <span class="comment">// Add more slices here as needed</span>
+  },
+});
+
+<span class="keyword">export</span> <span class="keyword">default</span> store;</code></div>
+
+            <div class="key-point">
+                <p><strong>What configureStore does automatically:</strong></p>
+                <ul>
+                    <li>✅ Combines all your reducers (no need for combineReducers manually)</li>
+                    <li>✅ Enables Redux DevTools Extension automatically</li>
+                    <li>✅ Adds redux-thunk middleware for async operations</li>
+                    <li>✅ Adds serialization check middleware (warns about non-serializable state)</li>
+                    <li>✅ Adds immutability check middleware (warns about state mutations)</li>
+                </ul>
+            </div>
+
+            <p><strong>Understanding the reducer object:</strong> Each key in the reducer object becomes a slice of your state. In the example above, your store state looks like:</p>
+            <div class="code-block"><code>{
+  <span class="object-key">counter</span>: <span class="number">0</span>,                <span class="comment">// Managed by counterReducer</span>
+  <span class="object-key">user</span>: {
+    <span class="object-key">name</span>: <span class="string">'John'</span>,
+    <span class="object-key">email</span>: <span class="string">'john@example.com'</span>
+  }                          <span class="comment">// Managed by userReducer</span>
+}</code></div>
+
+            <h3>📋 createSlice</h3>
+            <p><span class="inline-code">createSlice</span> is the most important API in Redux Toolkit. It combines action creators, action types, and the reducer into one function.</p>
+
+            <div class="concept-explanation">
+                <strong>What is a Slice?</strong> A slice represents one piece of your Redux state along with all the logic to update that piece. For example, a "counter" slice handles counter state and all counter-related actions.
+            </div>
+
+            <p><strong>What createSlice does automatically:</strong></p>
+            <ul>
+                <li>Creates action types (e.g., 'counter/increment', 'counter/decrement')</li>
+                <li>Generates action creators (functions to dispatch actions)</li>
+                <li>Creates the reducer function</li>
+                <li>Sets up immutable updates using Immer under the hood</li>
+            </ul>
+
+            <div class="code-label">Basic createSlice Structure</div>
+            <div class="code-block"><code><span class="keyword">import</span> { createSlice } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+
+<span class="keyword">const</span> counterSlice = <span class="function-name">createSlice</span>({
+  <span class="object-key">name</span>: <span class="string">'counter'</span>,              <span class="comment">// Slice name (used in action types)</span>
+  <span class="object-key">initialState</span>: <span class="number">0</span>,              <span class="comment">// Initial value of state</span>
+  <span class="object-key">reducers</span>: {
+    <span class="comment">// Action 1: Increment counter</span>
+    <span class="function-name">increment</span>: (state) => {
+      <span class="keyword">return</span> state + <span class="number">1</span>;
+    },
+    
+    <span class="comment">// Action 2: Decrement counter</span>
+    <span class="function-name">decrement</span>: (state) => state - <span class="number">1</span>,
+    
+    <span class="comment">// Action 3: Increment by a specific amount (with payload)</span>
+    <span class="function-name">incrementByAmount</span>: (state, action) => {
+      <span class="keyword">return</span> state + action.payload;
+    },
+  },
+});
+
+<span class="comment">// Export the action creators</span>
+<span class="keyword">export</span> <span class="keyword">const</span> { increment, decrement, incrementByAmount } = counterSlice.actions;
+
+<span class="comment">// Export the reducer (default export)</span>
+<span class="keyword">export</span> <span class="keyword">default</span> counterSlice.reducer;</code></div>
+
+            <div class="concept-explanation">
+                <strong>Understanding the name property:</strong> When you set name: 'counter', Redux Toolkit automatically creates action types like 'counter/increment', 'counter/decrement', etc. These are created by combining the slice name with the reducer function name.
+            </div>
+
+            <div class="tip">
+                <p><strong>Immer Magic:</strong> Notice how we write code that looks like we're mutating state (<span class="inline-code">state.value += 1</span>). This is NOT actually mutating state! Redux Toolkit uses Immer library under the hood to automatically create new state objects. You get readable code while maintaining Redux's immutability principles.</p>
+            </div>
+
+            <div class="code-label">What Gets Generated Behind the Scenes</div>
+            <div class="code-block"><code><span class="comment">// These are automatically created for you:</span>
+
+<span class="comment">// Action Types (string constants)</span>
+<span class="string">'counter/increment'</span>
+<span class="string">'counter/decrement'</span>
+<span class="string">'counter/incrementByAmount'</span>
+
+<span class="comment">// Action Creators (functions to dispatch)</span>
+<span class="function-name">increment</span>() <span class="comment">// Creates: { type: 'counter/increment' }</span>
+<span class="function-name">decrement</span>() <span class="comment">// Creates: { type: 'counter/decrement' }</span>
+<span class="function-name">incrementByAmount</span>(<span class="number">5</span>) <span class="comment">// Creates: { type: 'counter/incrementByAmount', payload: 5 }</span></code></div>
+
+            <h3>🎬 Reducers and Actions</h3>
+            <p><strong>Reducer:</strong> A pure function that takes the current state and an action object, then returns a new state.</p>
+            <p><strong>Action:</strong> A plain object that describes what happened. It always has a type property and optionally has a payload property with data.</p>
+
+            <div class="concept-explanation">
+                <strong>Action Pattern:</strong> Actions describe events that happen in your app. Think of them like messages: "INCREMENT_COUNTER", "ADD_TODO", "FETCH_USERS_SUCCESS". The action object tells the reducer what change to make.
+            </div>
+
+            <div class="code-label">Action Examples</div>
+            <div class="code-block"><code><span class="comment">// Simple action - no data needed</span>
+{
+  <span class="object-key">type</span>: <span class="string">'counter/increment'</span>
+}
+
+<span class="comment">// Action with payload - includes data</span>
+{
+  <span class="object-key">type</span>: <span class="string">'counter/incrementByAmount'</span>,
+  <span class="object-key">payload</span>: <span class="number">5</span>  <span class="comment">// The amount to add</span>
+}
+
+<span class="comment">// Complex payload</span>
+{
+  <span class="object-key">type</span>: <span class="string">'user/updateProfile'</span>,
+  <span class="object-key">payload</span>: {
+    <span class="object-key">name</span>: <span class="string">'Jane'</span>,
+    <span class="object-key">email</span>: <span class="string">'jane@example.com'</span>,
+    <span class="object-key">age</span>: <span class="number">28</span>
+  }
+}</code></div>
+
+            <div class="code-label">Reducer Examples</div>
+            <div class="code-block"><code><span class="keyword">const</span> counterReducer = (state = <span class="number">0</span>, action) => {
+  <span class="keyword">switch</span> (action.type) {
+    <span class="keyword">case</span> <span class="string">'INCREMENT'</span>:
+      <span class="keyword">return</span> state + <span class="number">1</span>;
+    
+    <span class="keyword">case</span> <span class="string">'DECREMENT'</span>:
+      <span class="keyword">return</span> state - <span class="number">1</span>;
+    
+    <span class="keyword">case</span> <span class="string">'INCREMENT_BY_AMOUNT'</span>:
+      <span class="keyword">return</span> state + action.payload;
+    
+    <span class="keyword">default</span>:
+      <span class="keyword">return</span> state;
+  }
+};</code></div>
+
+            <p><strong>How Reducer and Action Work Together:</strong></p>
+            <ul>
+                <li>Component decides something happened (user clicked increment button)</li>
+                <li>Component dispatches an action: <span class="inline-code">dispatch({ type: 'INCREMENT' })</span></li>
+                <li>Reducer receives the action and current state</li>
+                <li>Reducer calculates new state based on the action type</li>
+                <li>Redux updates the store with the new state</li>
+                <li>Component receives the updated state and re-renders</li>
+            </ul>
+
+            <div class="code-label">With Redux Toolkit (Simpler!)</div>
+            <div class="code-block"><code><span class="keyword">const</span> counterSlice = <span class="function-name">createSlice</span>({
+  <span class="object-key">name</span>: <span class="string">'counter'</span>,
+  <span class="object-key">initialState</span>: { <span class="object-key">value</span>: <span class="number">0</span> },
+  <span class="object-key">reducers</span>: {
+    <span class="comment">// Write simple, readable reducer code</span>
+    <span class="function-name">increment</span>: (state) => {
+      state.value += <span class="number">1</span>; <span class="comment">// Looks like mutation, but Immer handles it!</span>
+    },
+    <span class="function-name">incrementByAmount</span>: (state, action) => {
+      state.value += action.payload;
+    },
+  },
+});</code></div>
+
+            <h3>⚡ createAsyncThunk</h3>
+            <p><span class="inline-code">createAsyncThunk</span> is used for handling asynchronous operations like API calls. It automatically creates pending, fulfilled, and rejected actions for you.</p>
+
+            <div class="concept-explanation">
+                <strong>Why Async Thunk?</strong> When you make an API call, three things can happen: (1) The request starts (pending), (2) The request succeeds (fulfilled), or (3) The request fails (rejected). createAsyncThunk automatically handles all three states, making it easy to show loading spinners and error messages.
+            </div>
+
+            <div class="code-label">Basic Async Thunk Structure</div>
+            <div class="code-block"><code><span class="keyword">import</span> { createSlice, createAsyncThunk } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+
+<span class="comment">// Step 1: Create the async thunk</span>
+<span class="keyword">export</span> <span class="keyword">const</span> fetchUsers = <span class="function-name">createAsyncThunk</span>(
+  <span class="string">'users/fetchUsers'</span>,  <span class="comment">// Action type prefix</span>
+  <span class="keyword">async</span> (_, { rejectWithValue }) => {
+    <span class="keyword">try</span> {
+      <span class="comment">// Make the API call</span>
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function-name">fetch</span>(<span class="string">'https://api.example.com/users'</span>);
+      
+      <span class="comment">// Check if response is successful</span>
+      <span class="keyword">if</span> (!response.ok) {
+        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="function-name">Error</span>(<span class="string">'Failed to fetch'</span>);
+      }
+      
+      <span class="comment">// Return the data (payload)</span>
+      <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function-name">json</span>();
+      <span class="keyword">return</span> data;
+    } <span class="keyword">catch</span> (error) {
+      <span class="comment">// Handle error and return reject value</span>
+      <span class="keyword">return</span> <span class="function-name">rejectWithValue</span>(error.message);
+    }
+  }
+);</code></div>
+
+            <div class="concept-explanation">
+                <strong>Understanding createAsyncThunk parameters:</strong> First parameter is the action type prefix (e.g., 'users/fetchUsers'). Second parameter is the async function that makes the API call. The function receives arguments and thunkAPI (which includes rejectWithValue).
+            </div>
+
+            <div class="code-label">Handling All Three States</div>
+            <div class="code-block"><code><span class="keyword">const</span> usersSlice = <span class="function-name">createSlice</span>({
+  <span class="object-key">name</span>: <span class="string">'users'</span>,
+  <span class="object-key">initialState</span>: {
+    <span class="object-key">data</span>: [],
+    <span class="object-key">loading</span>: <span class="keyword">false</span>,
+    <span class="object-key">error</span>: <span class="keyword">null</span>,
+  },
+  <span class="object-key">reducers</span>: {},
+  
+  <span class="comment">// Handle async thunk states</span>
+  <span class="object-key">extraReducers</span>: (builder) => {
+    builder
+      <span class="comment">// When request starts</span>
+      .<span class="function-name">addCase</span>(fetchUsers.pending, (state) => {
+        state.loading = <span class="keyword">true</span>;
+        state.error = <span class="keyword">null</span>;
+      })
+      <span class="comment">// When request succeeds</span>
+      .<span class="function-name">addCase</span>(fetchUsers.fulfilled, (state, action) => {
+        state.loading = <span class="keyword">false</span>;
+        state.data = action.payload;  <span class="comment">// The API response data</span>
+      })
+      <span class="comment">// When request fails</span>
+      .<span class="function-name">addCase</span>(fetchUsers.rejected, (state, action) => {
+        state.loading = <span class="keyword">false</span>;
+        state.error = action.payload;  <span class="comment">// The error message</span>
+      });
+  },
+});
+
+<span class="keyword">export</span> <span class="keyword">default</span> usersSlice.reducer;</code></div>
+
+            <div class="key-point">
+                <p><strong>The Three States Explained:</strong></p>
+                <ul>
+                    <li><span class="inline-code">fetchUsers.pending</span> - Triggered when API call starts (set loading: true)</li>
+                    <li><span class="inline-code">fetchUsers.fulfilled</span> - Triggered when API call succeeds (save data, set loading: false)</li>
+                    <li><span class="inline-code">fetchUsers.rejected</span> - Triggered when API call fails (save error, set loading: false)</li>
+                </ul>
+            </div>
+
+            <h3>🔀 Middleware</h3>
+            <p>Middleware allows you to run custom code between dispatching an action and the reducer handling it. It's useful for logging, error handling, and async operations.</p>
+
+            <div class="concept-explanation">
+                <strong>What is Middleware?</strong> Middleware is like a checkpoint. When an action is dispatched, it passes through middleware before reaching the reducer. Middleware can inspect the action, log information, stop the action, or modify it.
+            </div>
+
+            <p><strong>Middleware Flow:</strong></p>
+            <div class="code-block"><code>dispatch(action) → Middleware #1 → Middleware #2 → Reducer → Store Updated</code></div>
+
+            <div class="code-label">Custom Logger Middleware</div>
+            <div class="code-block"><code><span class="comment">// Middleware follows this pattern: (store) => (next) => (action) => {}</span>
+<span class="keyword">const</span> loggerMiddleware = (store) => (next) => (action) => {
+  <span class="comment">// BEFORE the action is processed</span>
+  console.<span class="function-name">group</span>(action.type);
+  console.<span class="function-name">info</span>(<span class="string">'Action dispatched:'</span>, action);
+  console.<span class="function-name">log</span>(<span class="string">'Previous state:'</span>, store.<span class="function-name">getState</span>());
+  
+  <span class="comment">// LET the action be processed by the reducer</span>
+  <span class="keyword">const</span> result = <span class="function-name">next</span>(action);
+  
+  <span class="comment">// AFTER the action is processed</span>
+  console.<span class="function-name">log</span>(<span class="string">'New state:'</span>, store.<span class="function-name">getState</span>());
+  console.<span class="function-name">groupEnd</span>();
+  
+  <span class="keyword">return</span> result;
+};</code></div>
+
+            <div class="code-label">Adding Middleware to Store</div>
+            <div class="code-block"><code><span class="keyword">const</span> store = <span class="function-name">configureStore</span>({
+  <span class="object-key">reducer</span>: counterReducer,
+  <span class="object-key">middleware</span>: (getDefaultMiddleware) =>
+    <span class="comment">// Keep default middleware and add your custom one</span>
+    <span class="function-name">getDefaultMiddleware</span>().<span class="function-name">concat</span>(loggerMiddleware),
+});</code></div>
+
+            <p><strong>Redux Toolkit includes these middleware by default:</strong></p>
+            <ul>
+                <li><span class="inline-code">redux-thunk</span> - Allows you to dispatch async functions (we used this with createAsyncThunk)</li>
+                <li><span class="inline-code">Serialization Check</span> - Warns if you try to store non-serializable objects (like functions)</li>
+                <li><span class="inline-code">Immutability Check</span> - Warns if you mutate state directly</li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Step-by-Step Example -->
+        <div class="content-section" id="step-by-step">
+            <h2>5. Step-by-Step Example: Counter App</h2>
+
+            <h3>Complete Counter Application</h3>
+            <p>Let's create a simple counter app from scratch using Redux Toolkit and React.</p>
+
+            <h4>Folder Structure</h4>
+<div class="folder-structure">
+  <div class="folder">counter-app/</div>
+
+  <div class="indent">
+    <div class="folder">├── src/</div>
+
+    <div class="indent">
+      <div class="folder">├── app/</div>
+      <div class="indent">
+        <div class="file">└── store.js</div>
+      </div>
+
+      <div class="folder">├── features/</div>
+      <div class="indent">
+        <div class="folder">└── counter/</div>
+        <div class="indent">
+          <div class="file">├── counterSlice.js</div>
+          <div class="file">└── Counter.jsx</div>
+        </div>
+      </div>
+
+      <div class="file">├── App.jsx</div>
+      <div class="file">└── main.jsx</div>
+    </div>
+  </div>
+
+  <div class="file">└── package.json</div>
+</div>
+
+            <h4 style="margin-top: 25px;">Step 1: Create the Counter Slice</h4>
+            <p class="file-path">src/features/counter/counterSlice.js</p>
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Define the slice with reducers for increment, decrement, and reset</strong>
+            </div>
+
+            <div class="concept-explanation">
+                <strong>Slice Structure:</strong> A slice contains the initial state, reducer functions (called reducers), and automatically generates action creators. All the Redux logic for one feature (like counter) goes in one slice file.
+            </div>
+
+            <div class="code-label">counterSlice.js</div>
+            <div class="code-block"><code><span class="keyword">import</span> { createSlice } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+
+<span class="keyword">const</span> counterSlice = <span class="function-name">createSlice</span>({
+  <span class="object-key">name</span>: <span class="string">'counter'</span>,
+  <span class="object-key">initialState</span>: {
+    <span class="object-key">value</span>: <span class="number">0</span>,  <span class="comment">// Counter starts at 0</span>
+  },
+  <span class="object-key">reducers</span>: {
+    <span class="comment">// Action 1: Increment</span>
+    <span class="function-name">increment</span>: (state) => {
+      <span class="comment">// Looks like mutation, but Immer handles it safely</span>
+      state.value += <span class="number">1</span>;
+    },
+
+    <span class="comment">// Action 2: Decrement</span>
+    <span class="function-name">decrement</span>: (state) => {
+      state.value -= <span class="number">1</span>;
+    },
+
+    <span class="comment">// Action 3: Reset to 0</span>
+    <span class="function-name">reset</span>: (state) => {
+      state.value = <span class="number">0</span>;
+    },
+
+    <span class="comment">// Action 4: Increment by custom amount</span>
+    <span class="function-name">incrementByAmount</span>: (state, action) => {
+      <span class="comment">// action.payload is the value passed when dispatching</span>
+      state.value += action.payload;
+    },
+  },
+});
+
+<span class="comment">// Export action creators - use these in components</span>
+<span class="keyword">export</span> <span class="keyword">const</span> { 
+  increment, 
+  decrement, 
+  reset, 
+  incrementByAmount 
+} = counterSlice.actions;
+
+<span class="comment">// Export reducer - use this in store configuration</span>
+<span class="keyword">export</span> <span class="keyword">default</span> counterSlice.reducer;</code></div>
+
+            <h4 style="margin-top: 25px;">Step 2: Configure the Store</h4>
+            <p class="file-path">src/app/store.js</p>
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Set up Redux store with configureStore</strong>
+            </div>
+
+            <div class="concept-explanation">
+                <strong>Store Configuration:</strong> The store is where all your Redux slices meet. You pass all your reducers to configureStore and it handles the rest, including DevTools setup.
+            </div>
+
+            <div class="code-label">store.js</div>
+            <div class="code-block"><code><span class="keyword">import</span> { configureStore } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+<span class="keyword">import</span> counterReducer <span class="keyword">from</span> <span class="string">'../features/counter/counterSlice'</span>;
+
+<span class="comment">// Create and export the Redux store</span>
+<span class="keyword">export</span> <span class="keyword">const</span> store = <span class="function-name">configureStore</span>({
+  <span class="object-key">reducer</span>: {
+    <span class="comment">// Add all your slices here</span>
+    <span class="object-key">counter</span>: counterReducer,  <span class="comment">// Counter state management</span>
+  },
+  <span class="comment">// configureStore automatically:</span>
+  <span class="comment">// - Enables Redux DevTools</span>
+  <span class="comment">// - Adds redux-thunk middleware</span>
+  <span class="comment">// - Sets up immutability checks</span>
+});
+
+<span class="keyword">export</span> <span class="keyword">default</span> store;</code></div>
+
+            <h4 style="margin-top: 25px;">Step 3: Wrap App with Provider</h4>
+            <p class="file-path">src/main.jsx</p>
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Connect Redux store to React app using Provider</strong>
+            </div>
+
+            <div class="concept-explanation">
+                <strong>Redux Provider:</strong> The Provider component from react-redux makes the Redux store available to all components in your app. Wrap your root application component with Provider.
+            </div>
+
+            <div class="code-label">main.jsx</div>
+            <div class="code-block"><code><span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> ReactDOM <span class="keyword">from</span> <span class="string">'react-dom/client'</span>;
+<span class="keyword">import</span> { Provider } <span class="keyword">from</span> <span class="string">'react-redux'</span>;
+<span class="keyword">import</span> App <span class="keyword">from</span> <span class="string">'./App'</span>;
+<span class="keyword">import</span> store <span class="keyword">from</span> <span class="string">'./app/store'</span>;
+
+<span class="comment">// Wrap your entire app with Provider</span>
+<span class="comment">// This makes the Redux store available to all nested components</span>
+<span class="function-name">ReactDOM</span>.<span class="function-name">createRoot</span>(
+  <span class="function-name">document</span>.<span class="function-name">getElementById</span>(<span class="string">'root'</span>)
+).<span class="function-name">render</span>(
+  &lt;<span class="keyword">React</span>.<span class="object-key">StrictMode</span>&gt;
+    &lt;<span class="function-name">Provider</span> store={store}&gt;
+      &lt;<span class="function-name">App</span> /&gt;
+    &lt;/<span class="function-name">Provider</span>&gt;
+  &lt;/<span class="keyword">React</span>.<span class="object-key">StrictMode</span>&gt;
+);</code></div>
+
+            <h4 style="margin-top: 25px;">Step 4: Create Counter Component</h4>
+            <p class="file-path">src/features/counter/Counter.jsx</p>
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Use useSelector and useDispatch to interact with Redux</strong>
+            </div>
+
+            <div class="concept-explanation">
+                <strong>Key React-Redux Hooks:</strong> <span class="inline-code">useSelector</span> extracts state from Redux store, and <span class="inline-code">useDispatch</span> returns a function to dispatch actions. These are the bridge between React components and Redux.
+            </div>
+
+            <div class="code-label">Complete Counter Component</div>
+            <div class="code-block"><code><span class="keyword">import</span> React, { useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { useSelector, useDispatch } <span class="keyword">from</span> <span class="string">'react-redux'</span>;
+<span class="keyword">import</span> {
+  increment,
+  decrement,
+  reset,
+  incrementByAmount,
+} <span class="keyword">from</span> <span class="string">'./counterSlice'</span>;
+
+<span class="keyword">function</span> <span class="function-name">Counter</span>() {
+  <span class="comment">// Hook 1: Get the counter value from Redux store</span>
+  <span class="keyword">const</span> count = <span class="function-name">useSelector</span>(
+    (state) => state.counter.value
+  );
+
+  <span class="comment">// Hook 2: Get the dispatch function to trigger actions</span>
+  <span class="keyword">const</span> dispatch = <span class="function-name">useDispatch</span>();
+
+  <span class="comment">// Local state for the custom amount input</span>
+  <span class="keyword">const</span> [amount, setAmount] = <span class="function-name">useState</span>(<span class="number">0</span>);
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> style={{ textAlign: <span class="string">'center'</span>, padding: <span class="string">'20px'</span> }}&gt;
+      &lt;<span class="keyword">h1</span>&gt;Counter App&lt;/<span class="keyword">h1</span>&gt;
+
+      <span class="comment">// Display the current count from Redux</span>
+      &lt;<span class="keyword">h2</span> style={{ fontSize: <span class="string">'3em'</span>, color: <span class="string">'#667eea'</span> }}&gt;
+        {count}
+      &lt;/<span class="keyword">h2</span>&gt;
+
+      <span class="comment">// Button 1: Increment</span>
+      &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">increment</span>())}&gt;
+        Increment +
+      &lt;/<span class="keyword">button</span>&gt;
+
+      <span class="comment">// Button 2: Decrement</span>
+      &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">decrement</span>())}&gt;
+        Decrement -
+      &lt;/<span class="keyword">button</span>&gt;
+
+      <span class="comment">// Button 3: Reset</span>
+      &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">reset</span>())}&gt;
+        Reset
+      &lt;/<span class="keyword">button</span>&gt;
+
+      <span class="comment">// Input + Button: Increment by custom amount</span>
+      &lt;<span class="keyword">div</span> style={{ marginTop: <span class="string">'20px'</span> }}&gt;
+        &lt;<span class="keyword">input</span>
+          type=<span class="string">"number"</span>
+          value={amount}
+          onChange={(e) => <span class="function-name">setAmount</span>(<span class="function-name">parseInt</span>(e.target.value) || <span class="number">0</span>)}
+          placeholder=<span class="string">"Enter amount"</span>
+        /&gt;
+        &lt;<span class="keyword">button</span> onClick={() => 
+          <span class="function-name">dispatch</span>(<span class="function-name">incrementByAmount</span>(amount))
+        }&gt;
+          Add Amount
+        &lt;/<span class="keyword">button</span>&gt;
+      &lt;/<span class="keyword">div</span>&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+}
+
+<span class="keyword">export</span> <span class="keyword">default</span> Counter;</code></div>
+
+            <p><strong>How the Component Works:</strong></p>
+            <ol>
+                <li>Component renders with <span class="inline-code">count</span> value from Redux</li>
+                <li>User clicks button (e.g., "Increment")</li>
+                <li>Button calls <span class="inline-code">dispatch(increment())</span></li>
+                <li>Redux updates the store with new counter value</li>
+                <li>useSelector detects the change and triggers re-render</li>
+                <li>Component displays the new count</li>
+            </ol>
+
+            <h4 style="margin-top: 25px;">Step 5: Main App Component</h4>
+            <p class="file-path">src/App.jsx</p>
+            <div class="code-label">App.jsx</div>
+            <div class="code-block"><code><span class="keyword">import</span> Counter <span class="keyword">from</span> <span class="string">'./features/counter/Counter'</span>;
+
+<span class="keyword">function</span> <span class="function-name">App</span>() {
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span>&gt;
+      &lt;<span class="function-name">Counter</span> /&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+}
+
+<span class="keyword">export</span> <span class="keyword">default</span> App;</code></div>
+
+            <h4 style="margin-top: 25px;">Step 6: Key Concepts Recap</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>useSelector</strong></td>
+                        <td>Extract state from Redux store</td>
+                        <td><span class="inline-code">const count = useSelector(state => state.counter.value)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>useDispatch</strong></td>
+                        <td>Get dispatch function to trigger actions</td>
+                        <td><span class="inline-code">const dispatch = useDispatch()</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Action</strong></td>
+                        <td>What happened (a function to dispatch)</td>
+                        <td><span class="inline-code">dispatch(increment())</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reducer</strong></td>
+                        <td>How to update state based on action</td>
+                        <td><span class="inline-code">increment: (state) => state.value += 1</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 6: Async Example -->
+        <div class="content-section" id="async-example">
+            <h2>6. Async Example: Fetching Data from API</h2>
+
+            <h3>Complete User Fetching Example</h3>
+            <p>Let's create a slice that fetches users from an API with proper loading, success, and error handling.</p>
+
+            <h4>Create User Slice</h4>
+            <p class="file-path">src/features/user/userSlice.js</p>
+
+            <div class="code-label">userSlice.js</div>
+            <div class="code-block"><code><span class="keyword">import</span> { createSlice, createAsyncThunk } <span class="keyword">from</span> <span class="string">'@reduxjs/toolkit'</span>;
+
+<span class="comment">// Step 1: Define the async thunk for fetching users from API</span>
+<span class="keyword">export</span> <span class="keyword">const</span> fetchUsers = <span class="function-name">createAsyncThunk</span>(
+  <span class="string">'users/fetchUsers'</span>,  <span class="comment">// Action type prefix</span>
+  <span class="keyword">async</span> (_, { rejectWithValue }) => {
+    <span class="keyword">try</span> {
+      <span class="comment">// Make the API request</span>
+      <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function-name">fetch</span>(
+        <span class="string">'https://jsonplaceholder.typicode.com/users'</span>
+      );
+      
+      <span class="comment">// Check if the response is successful</span>
+      <span class="keyword">if</span> (!response.ok) {
+        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="function-name">Error</span>(<span class="string">'Failed to fetch users'</span>);
+      }
+
+      <span class="comment">// Parse and return the JSON response data</span>
+      <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function-name">json</span>();
+      <span class="keyword">return</span> data;
+    } <span class="keyword">catch</span> (error) {
+      <span class="comment">// Return the error message to be handled</span>
+      <span class="keyword">return</span> <span class="function-name">rejectWithValue</span>(error.message);
+    }
+  }
+);
+
+<span class="comment">// Step 2: Create the slice to manage user state</span>
+<span class="keyword">const</span> userSlice = <span class="function-name">createSlice</span>({
+  <span class="object-key">name</span>: <span class="string">'users'</span>,
+  <span class="object-key">initialState</span>: {
+    <span class="object-key">users</span>: [],         <span class="comment">// Array to hold fetched users</span>
+    <span class="object-key">loading</span>: <span class="keyword">false</span>,    <span class="comment">// Loading state during fetch</span>
+    <span class="object-key">error</span>: <span class="keyword">null</span>,       <span class="comment">// Error message if fetch fails</span>
+    <span class="object-key">success</span>: <span class="keyword">false</span>,   <span class="comment">// Success flag when fetch completes</span>
+  },
+  
+  <span class="comment">// Regular synchronous reducers</span>
+  <span class="object-key">reducers</span>: {
+    <span class="function-name">resetUsers</span>: (state) => {
+      <span class="comment">// Reset all user state back to initial</span>
+      state.users = [];
+      state.loading = <span class="keyword">false</span>;
+      state.error = <span class="keyword">null</span>;
+      state.success = <span class="keyword">false</span>;
+    },
+  },
+
+  <span class="comment">// Handle async thunk lifecycle states</span>
+  <span class="object-key">extraReducers</span>: (builder) => {
+    builder
+      <span class="comment">// When request starts (pending state)</span>
+      .<span class="function-name">addCase</span>(fetchUsers.pending, (state) => {
+        state.loading = <span class="keyword">true</span>;
+        state.error = <span class="keyword">null</span>;
+        state.success = <span class="keyword">false</span>;
+      })
+      <span class="comment">// When request succeeds (fulfilled state)</span>
+      .<span class="function-name">addCase</span>(fetchUsers.fulfilled, (state, action) => {
+        state.loading = <span class="keyword">false</span>;
+        state.users = action.payload;  <span class="comment">// Store the fetched data</span>
+        state.success = <span class="keyword">true</span>;
+      })
+      <span class="comment">// When request fails (rejected state)</span>
+      .<span class="function-name">addCase</span>(fetchUsers.rejected, (state, action) => {
+        state.loading = <span class="keyword">false</span>;
+        state.error = action.payload;  <span class="comment">// Store the error message</span>
+        state.success = <span class="keyword">false</span>;
+      });
+  },
+});
+
+<span class="comment">// Export the synchronous action</span>
+<span class="keyword">export</span> <span class="keyword">const</span> { resetUsers } = userSlice.actions;
+
+<span class="comment">// Export the reducer for store configuration</span>
+<span class="keyword">export</span> <span class="keyword">default</span> userSlice.reducer;</code></div>
+
+            <h4 style="margin-top: 25px;">Create User Component</h4>
+            <p class="file-path">src/features/user/UserList.jsx</p>
+
+            <div class="concept-explanation">
+                <strong>Component Flow:</strong> When the component mounts, we dispatch the fetchUsers thunk. As the async operation progresses (pending → fulfilled/rejected), the UI updates to show loading spinner, data, or error message.
+            </div>
+
+            <div class="code-label">UserList.jsx</div>
+            <div class="code-block"><code><span class="keyword">import</span> React, { useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { useSelector, useDispatch } <span class="keyword">from</span> <span class="string">'react-redux'</span>;
+<span class="keyword">import</span> { fetchUsers, resetUsers } <span class="keyword">from</span> <span class="string">'./userSlice'</span>;
+
+<span class="keyword">function</span> <span class="function-name">UserList</span>() {
+  <span class="comment">// Extract all user-related state from Redux</span>
+  <span class="keyword">const</span> { users, loading, error, success } = <span class="function-name">useSelector</span>(
+    (state) => state.users
+  );
+
+  <span class="keyword">const</span> dispatch = <span class="function-name">useDispatch</span>();
+
+  <span class="comment">// Fetch users when component first mounts</span>
+  <span class="function-name">useEffect</span>(() => {
+    <span class="function-name">dispatch</span>(<span class="function-name">fetchUsers</span>());
+  }, [dispatch]);
+
+  <span class="comment">// Show loading spinner while fetching</span>
+  <span class="keyword">if</span> (loading) {
+    <span class="keyword">return</span> &lt;<span class="keyword">div</span>&gt;⏳ Loading users...&lt;/<span class="keyword">div</span>&gt;;
+  }
+
+  <span class="comment">// Show error message if request failed</span>
+  <span class="keyword">if</span> (error) {
+    <span class="keyword">return</span> (
+      &lt;<span class="keyword">div</span>&gt;
+        &lt;<span class="keyword">p</span> style={{ color: <span class="string">'red'</span> }}&gt;
+          ❌ Error: {error}
+        &lt;/<span class="keyword">p</span>&gt;
+        &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">fetchUsers</span>())}&gt;
+          🔄 Retry
+        &lt;/<span class="keyword">button</span>&gt;
+      &lt;/<span class="keyword">div</span>&gt;
+    );
+  }
+
+  <span class="comment">// Display users list</span>
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span>&gt;
+      &lt;<span class="keyword">h2</span>&gt;👥 Users List&lt;/<span class="keyword">h2</span>&gt;
+      
+      <span class="comment">// Show success message if data loaded</span>
+      {success && (
+        &lt;<span class="keyword">p</span> style={{ color: <span class="string">'green'</span> }}&gt;
+          ✅ Users loaded successfully
+        &lt;/<span class="keyword">p</span>&gt;
+      )}
+      
+      <span class="comment">// Display the list</span>
+      &lt;<span class="keyword">ul</span>&gt;
+        {users.<span class="function-name">map</span>((user) => (
+          &lt;<span class="keyword">li</span> key={user.id}&gt;
+            &lt;<span class="keyword">strong</span>&gt;{user.name}&lt;/<span class="keyword">strong</span>&gt; - {user.email}
+          &lt;/<span class="keyword">li</span>&gt;
+        ))}
+      &lt;/<span class="keyword">ul</span>&gt;
+
+      <span class="comment">// Action buttons</span>
+      &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">resetUsers</span>())}&gt;
+        🗑️ Clear
+      &lt;/<span class="keyword">button</span>&gt;
+      &lt;<span class="keyword">button</span> onClick={() => <span class="function-name">dispatch</span>(<span class="function-name">fetchUsers</span>())}&gt;
+        🔄 Refresh
+      &lt;/<span class="keyword">button</span>&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+}
+
+<span class="keyword">export</span> <span class="keyword">default</span> UserList;</code></div>
+
+            <h4 style="margin-top: 25px;">Understanding Async Thunk Response</h4>
+            <div class="key-point">
+                <p><strong>createAsyncThunk automatically generates three actions:</strong></p>
+                <ul>
+                    <li><span class="inline-code">fetchUsers.pending</span> - When request starts</li>
+                    <li><span class="inline-code">fetchUsers.fulfilled</span> - When request succeeds (action.payload = response data)</li>
+                    <li><span class="inline-code">fetchUsers.rejected</span> - When request fails (action.payload = error)</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                <p>Always handle all three states (pending, fulfilled, rejected) in your UI to provide good user feedback. Show loading spinner, success message, or error message accordingly.</p>
+            </div>
+        </div>
+
+        <!-- Section 7: Best Practices -->
+        <div class="content-section" id="best-practices">
+            <h2>7. Best Practices</h2>
+
+            <h3>📁 File Structure</h3>
+            <p><strong>Recommended folder structure for larger applications:</strong></p>
+
+            <div class="folder-structure">
+src/
+├── app/
+│   └── store.js                 (Redux store configuration)
+├── features/
+│   ├── counter/
+│   │   ├── counterSlice.js      (Slice with reducers)
+│   │   └── Counter.jsx          (Component)
+│   ├── todos/
+│   │   ├── todoSlice.js
+│   │   ├── TodoList.jsx
+│   │   └── TodoItem.jsx
+│   └── user/
+│       ├── userSlice.js
+│       └── UserProfile.jsx
+├── hooks/
+│   ├── useAsync.js              (Custom hooks)
+│   └── useCounter.js
+├── App.jsx
+└── main.jsx</div>
+
+            <h3>📝 Naming Conventions</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Convention</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Slice files</td>
+                        <td>camelCase + "Slice"</td>
+                        <td><span class="inline-code">counterSlice.js</span></td>
+                    </tr>
+                    <tr>
+                        <td>Async thunks</td>
+                        <td>camelCase, descriptive verb</td>
+                        <td><span class="inline-code">fetchUsers</span>, <span class="inline-code">createTodo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Reducer functions</td>
+                        <td>camelCase, action-like</td>
+                        <td><span class="inline-code">increment</span>, <span class="inline-code">resetState</span></td>
+                    </tr>
+                    <tr>
+                        <td>Components</td>
+                        <td>PascalCase</td>
+                        <td><span class="inline-code">Counter.jsx</span>, <span class="inline-code">UserList.jsx</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🔀 When to Split Slices</h3>
+            <p>Split state into multiple slices when:</p>
+            <ul>
+                <li><strong>Different domains:</strong> Separate concerns like users, posts, comments</li>
+                <li><strong>Large slices:</strong> If a slice has too many reducers (>10), consider splitting</li>
+                <li><strong>Independent updates:</strong> When parts of state update independently</li>
+                <li><strong>Reusability:</strong> When you might reuse the same state logic elsewhere</li>
+            </ul>
+
+            <div class="key-point">
+                <p><strong>Good:</strong> Separate slices for counter, users, todos</p>
+                <p><strong>Bad:</strong> Everything in one giant slice</p>
+            </div>
+
+            <h3>✅ State Structure Best Practices</h3>
+            <div class="code-block"><code>// ✓ GOOD: Normalized and flat
+const state = {
+  entities: {
+    users: {
+      1: { id: 1, name: 'John', email: 'john@example.com' },
+      2: { id: 2, name: 'Jane', email: 'jane@example.com' },
+    },
+  },
+  result: [1, 2],  // IDs only, not full objects
+};
+
+// ✗ BAD: Deeply nested and denormalized
+const state = {
+  users: [
+    {
+      id: 1,
+      name: 'John',
+      email: 'john@example.com',
+      preferences: {
+        notifications: {
+          email: true,
+          push: false,
+          sms: {
+            marketing: false,
+            updates: true,
+          },
+        },
+      },
+    },
+  ],
+};</code></div>
+
+            <h3>🚀 Performance Optimization</h3>
+            <ul>
+                <li><strong>Use selectors:</strong> Create memoized selectors for complex state access</li>
+                <li><strong>Normalize state:</strong> Keep state flat and avoid duplication</li>
+                <li><strong>Split selectors:</strong> Avoid selecting entire state in every component</li>
+                <li><strong>Use reselect:</strong> Memoize selectors to prevent unnecessary re-renders</li>
+            </ul>
+
+            <div class="code-block"><code>// Bad: Selects entire state
+const data = useSelector(state => state);
+
+// Better: Select only what you need
+const users = useSelector(state => state.users.data);
+
+// Best: Use memoized selector (with reselect)
+import { createSelector } from '@reduxjs/toolkit';
+
+const selectUsers = state => state.users.data;
+const selectUsersArray = createSelector(
+  [selectUsers],
+  users => Object.values(users)
+);
+
+const users = useSelector(selectUsersArray);</code></div>
+        </div>
+
+        <!-- Section 8: Tips and Common Mistakes -->
+        <div class="content-section" id="tips-mistakes">
+            <h2>8. Tips and Common Mistakes</h2>
+
+            <h3>🚫 Common Mistakes</h3>
+
+            <div class="warning">
+                <h4>Mistake 1: Selecting too much state</h4>
+                <div class="code-block"><code>// ✗ BAD: Causes unnecessary re-renders
+const allState = useSelector(state => state);
+
+// ✓ GOOD: Select only what you need
+const users = useSelector(state => state.users);</code></div>
+            </div>
+
+            <div class="warning">
+                <h4>Mistake 2: Mutating state outside createSlice</h4>
+                <div class="code-block"><code>// ✗ BAD: Mutating state
+const handleClick = () => {
+  store.getState().users.push(newUser); // NO!
+};
+
+// ✓ GOOD: Dispatch an action
+const handleClick = () => {
+  dispatch(addUser(newUser));
+};</code></div>
+            </div>
+
+            <div class="warning">
+                <h4>Mistake 3: Not handling all async states</h4>
+                <div class="code-block"><code>// ✗ BAD: Missing states
+const Component = () => {
+  if (users.length > 0) {
+    return <UserList />;
+  }
+};
+
+// ✓ GOOD: Handle loading, error, and empty states
+const Component = () => {
+  if (loading) return <Spinner />;
+  if (error) return <Error message={error} />;
+  if (users.length === 0) return <Empty />;
+  return <UserList />;
+};</code></div>
+            </div>
+
+            <div class="warning">
+                <h4>Mistake 4: Putting everything in Redux</h4>
+                <div class="code-block"><code>// ✗ BAD: Redux for local UI state
+const formSlice = createSlice({
+  name: 'form',
+  initialState: {
+    inputValue: '',
+    isHovered: false,
+  },
+});
+
+// ✓ GOOD: Use local state for UI
+const Component = () => {
+  const [inputValue, setInputValue] = useState('');
+  return <input value={inputValue} onChange={e => setInputValue(e.target.value)} />;
+};</code></div>
+            </div>
+
+            <h3>💡 Tips for Success</h3>
+
+            <div class="tip">
+                <h4>Tip 1: Use Redux DevTools</h4>
+                <p>Redux DevTools is built into Redux Toolkit. Download the browser extension to:</p>
+                <ul>
+                    <li>See all actions dispatched</li>
+                    <li>Time-travel through state changes</li>
+                    <li>Track state at each point in time</li>
+                    <li>Debug complex state flows</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                <h4>Tip 2: Think about state normalized</h4>
+                <p>Normalize your state like a database:</p>
+                <div class="code-block"><code>// Store entities separately from relationships
+const state = {
+  users: {
+    byId: { 1: { id: 1, name: 'John' } },
+    allIds: [1],
+  },
+  posts: {
+    byId: { 1: { id: 1, title: 'Post 1', userId: 1 } },
+    allIds: [1],
+  },
+};</code></div>
+            </div>
+
+            <div class="tip">
+                <h4>Tip 3: Keep selectors pure and memoized</h4>
+                <p>Create selectors that are reusable across components:</p>
+                <div class="code-block"><code>// In userSlice.js
+export const selectAllUsers = (state) => state.users.data;
+export const selectUserById = (id) => (state) => 
+  state.users.data.find(u => u.id === id);
+
+// In component
+const users = useSelector(selectAllUsers);
+const user = useSelector(selectUserById(userId));</code></div>
+            </div>
+
+            <div class="tip">
+                <h4>Tip 4: Use separate slices for separate domains</h4>
+                <p>Keep concerns separated for easier maintenance:</p>
+                <div class="code-block"><code>// Each domain gets its own slice
+const store = configureStore({
+  reducer: {
+    ui: uiReducer,        // UI state (theme, modals)
+    auth: authReducer,    // Authentication
+    users: usersReducer,  // User data
+    posts: postsReducer,  // Posts data
+  },
+});</code></div>
+            </div>
+
+            <div class="tip">
+                <h4>Tip 5: Debug with logging middleware</h4>
+                <p>Create a simple logging middleware to understand state flow:</p>
+                <div class="code-block"><code>const logger = (store) => (next) => (action) => {
+  console.group(action.type);
+  console.info('dispatching', action);
+  let result = next(action);
+  console.log('next state', store.getState());
+  console.groupEnd();
+  return result;
+};
+
+const store = configureStore({
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(logger),
+});</code></div>
+            </div>
+
+            <h3>When to Use Redux vs Local State</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Scenario</th>
+                        <th>Use Redux</th>
+                        <th>Use Local State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Form input values while typing</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td>User authentication status</td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td>API response data</td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td>Modal open/close state</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Theme (dark/light mode)</td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                    <tr>
+                        <td>Hover state on element</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Shared data across many components</td>
+                        <td>✅ Yes</td>
+                        <td>❌ No</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Installation and Setup Checklist</h3>
+            <div class="key-point">
+                <h4>Quick Start Commands</h4>
+                <div class="code-block"><code># Create a new React app with Redux Toolkit
+npm create vite@latest my-app -- --template react
+cd my-app
+
+# Install Redux Toolkit and React-Redux
+npm install @reduxjs/toolkit react-redux
+
+# Optional: Install Redux DevTools Extension
+npm install redux-devtools-extension
+
+# Start development server
+npm run dev</code></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>📚 Redux Toolkit Complete Guide | Last Updated: March 2026</p>
+            <p>This guide covers Redux Toolkit basics for beginners to intermediate developers.</p>
+            <p>For more information, visit: <strong>https://redux-toolkit.js.org/</strong></p>
+        </footer>
+    </div>
+</body>
+</html>
